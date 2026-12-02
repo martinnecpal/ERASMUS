@@ -1,18 +1,35 @@
-<form id="uploadForm" enctype="multipart/form-data" method="post">
-  <input type="file" name="pdfFile" accept="application/pdf">
-  <button type="submit">Upload PDF</button>
-</form>
+---
+layout: default
+---
+{% assign projects = site.projects | sort: "order" %}
+<section class="band"><div class="wrap">
+ <h2>Projects</h2>
+ <p class="lead">Each partnership is a separate KA171 project with its own mobility plan. Open a project to see its mobilities and reports.</p>
+ <div class="cards">
+ {% for p in projects %}
+  {% assign n = p.mobilities | size %}
+  <a class="card pcard" href="{{ p.url | relative_url }}">
+   <small>{{ p.country }}{% if p.call != "" %} · Call {{ p.call }}{% endif %}</small>
+   <h3>{{ p.partner }}</h3>
+   <span>{% if n > 0 %}{% assign d = p.mobilities | where: "status", "done" | size %}{% assign pr = p.mobilities | where: "status", "prep" | size %}{{ n }} planned mobilities · {{ d }} completed · {{ pr }} in preparation{% else %}<span class="tbc">Mobility plan to be added</span>{% endif %}</span>
+   <span class="go">Open project →</span>
+  </a>
+ {% endfor %}
+  <div class="card pcard add">Further partner projects will be added here.</div>
+ </div>
+</div></section>
 
-<script>
-  const form = document.getElementById('uploadForm');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const formData = new FormData(form);
-    const response = await fetch("https://<your-n8n-domain>/webhook/pdf-upload", {
-      method: "POST",
-      body: formData
-    });
-    const result = await response.json();
-    alert("Upload result: " + JSON.stringify(result));
-  });
-</script>
+<section class="band alt"><div class="wrap two">
+ <div>
+  <h2>About KA171</h2>
+  <p class="lead" style="margin:0">Erasmus+ International Credit Mobility (KA171) funds short-term mobility of students, doctoral candidates and staff between European universities and partner institutions outside the programme countries. At MTF STU the projects focus on mechanical engineering and production technologies.</p>
+ </div>
+ {% include person.html c=site.data.home.coordinator %}
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Useful links</h2>
+ <p class="lead">Home institution and the Erasmus+ programme. Partner university links are on each project page.</p>
+ {% assign all_links = site.data.home.links | concat: site.data.home.erasmus_links %}
+ {% include links.html links=all_links %}
+</div></section>

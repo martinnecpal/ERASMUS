@@ -1,0 +1,5 @@
+<ul class="links">
+{% for l in include.links %}{% assign host = l.url | split: "//" | last | split: "/" | first | remove: "www." %}
+ <li><a href="{{ l.url }}" target="_blank" rel="noopener"><span style="flex:1;opacity:1">{{ l.title }}<small>{{ host }}</small></span><span aria-hidden="true">↗</span></a></li>
+{% endfor %}
+</ul>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% if page.collection == "projects" %}{% assign cur = page %}{% elsif page.collection == "reports" %}{% assign cur = site.projects | where: "slug", page.project | first %}{% else %}{% assign cur = nil %}{% endif %}
+<title>{% if page.collection == "reports" %}{{ page.title }} · {% elsif cur %}{{ cur.city }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+{% assign projects = site.projects | sort: "order" %}
+<header class="band hero">
+ <div class="wrap">
+  <div>
+  {% if cur %}
+   <span class="tag">Erasmus+ KA171{% if cur.call != "" %} · Call {{ cur.call }}{% endif %}</span>
+   <h1>MTF STU Trnava – {{ cur.partner }}</h1>
+   <p>Mobility between the Faculty of Materials Science and Technology in Trnava and {{ cur.partner }}{% if cur.faculty != "" %}, {{ cur.faculty }}{% endif %}, {{ cur.city }}, {{ cur.country }}.</p>
+   {% if cur.mobilities.size > 0 %}{% include facts.html mobs=cur.mobilities %}{% endif %}
+  {% else %}
+   <span class="tag">Erasmus+ KA171 · International Credit Mobility</span>
+   <h1>Erasmus+ partner-country projects at MTF STU</h1>
+   <p>Staff, PhD and student mobility coordinated at the Faculty of Materials Science and Technology in Trnava, Slovak University of Technology in Bratislava.</p>
+   {% assign all = "" | split: "" %}{% for p in projects %}{% if p.mobilities %}{% assign all = all | concat: p.mobilities %}{% endif %}{% endfor %}
+   {% include facts.html mobs=all %}
+  {% endif %}
+  </div>
+  <div class="fig"><svg id="map" viewBox="0 0 520 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of project routes from Trnava"></svg></div>
+ </div>
+</header>
+
+<nav><div class="scroll">
+ <a href="{{ '/' | relative_url }}"{% unless cur %} aria-current="page"{% endunless %}>All projects</a>
+ {% for p in projects %}<a href="{{ p.url | relative_url }}"{% if cur and cur.slug == p.slug %} aria-current="page"{% endif %}>{{ p.city }}</a>{% endfor %}
+</div></nav>
+
+<main>
+{{ content }}
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div class="eu"><svg width="54" height="36" viewBox="0 0 54 36" aria-hidden="true"><rect width="54" height="36" fill="#1d3fbb"/><g id="flag"></g></svg>Co-funded by the European Union</div>
+  <p class="disc">Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the National Agency. Neither the European Union nor the granting authority can be held responsible for them.</p>
+ </div>
+</footer>
+
+<script>
+window.SITE = {
+  home: { city: {{ site.data.home.city | jsonify }}, lat: {{ site.data.home.lat }}, lon: {{ site.data.home.lon }} },
+  active: {% if cur %}{{ cur.slug | jsonify }}{% else %}""{% endif %},
+  projects: [{% for p in projects %}
+    { id: {{ p.slug | jsonify }}, city: {{ p.city | jsonify }}, lat: {{ p.lat }}, lon: {{ p.lon }}, url: {{ p.url | relative_url | jsonify }} }{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+};
+</script>
+<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>

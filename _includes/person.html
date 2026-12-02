@@ -1,0 +1,7 @@
+{% assign c = include.c %}
+<div class="card">
+ <small>{{ c.role }}</small>
+ <b>{% if c.name and c.name != "" %}{{ c.name }}{% else %}<span class="tbc">to be added</span>{% endif %}</b>
+ <p>{% if c.org and c.org != "" %}{{ c.org }}{% else %}<span class="tbc">to be added</span>{% endif %}
+ {% if c.email and c.email != "" %}<br><a href="mailto:{{ c.email }}">{{ c.email }}</a>{% endif %}</p>
+</div>

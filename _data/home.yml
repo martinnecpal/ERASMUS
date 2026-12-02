@@ -1,0 +1,25 @@
+# Home institution — shown on every page
+name: MTF STU
+city: Trnava
+lat: 48.377
+lon: 17.588
+
+coordinator:
+  name: Assoc. Prof. Martin Necpal, PhD.
+  role: Project manager · MTF STU
+  org: Faculty of Materials Science and Technology in Trnava, Slovak University of Technology in Bratislava
+  email: martin.necpal@stuba.sk
+
+links:
+  - title: Faculty of Materials Science and Technology in Trnava (MTF STU)
+    url: https://www.mtf.stuba.sk/english.html?page_id=760
+  - title: Institute of Production Technologies (UVTE MTF STU)
+    url: https://www.mtf.stuba.sk/sk/ustavy/ustav-vyrobnych-technologii.html?page_id=3110
+  - title: Slovak University of Technology in Bratislava (STU)
+    url: https://www.stuba.sk/
+
+erasmus_links:
+  - title: Erasmus+ programme (European Commission)
+    url: https://erasmus-plus.ec.europa.eu/
+  - title: Erasmus+ National Agency Slovakia (SAAIC)
+    url: https://www.erasmusplus.sk/

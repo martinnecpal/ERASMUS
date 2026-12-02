@@ -1,0 +1,100 @@
+---
+layout: default
+---
+{% assign p = page %}
+{% assign n_in = p.mobilities | where: "dir", "in" | size %}
+{% assign n_out = p.mobilities | where: "dir", "out" | size %}
+<section class="band"><div class="wrap two">
+ <div>
+  <h2>About the project</h2>
+  {% assign body = content | strip %}
+  <div class="lead">{% if body != "" %}{{ content }}{% else %}<span class="tbc">Project description to be added.</span>{% endif %}</div>
+  {% if p.objectives.size > 0 %}
+  <h3>Objectives</h3>
+  <ul class="obj">{% for o in p.objectives %}<li>{{ o }}</li>{% endfor %}</ul>
+  {% endif %}
+ </div>
+ <div class="card" style="align-self:start">
+  <h3 style="margin-bottom:14px">Project details</h3>
+  <dl>
+   <dt>Programme</dt><dd>Erasmus+ KA171 (ICM)</dd>
+   <dt>Call</dt><dd>{% include val.html v=p.call %}</dd>
+   <dt>Project no.</dt><dd>{% include val.html v=p.project_no %}</dd>
+   <dt>Field</dt><dd>{% include val.html v=p.field %}</dd>
+   <dt>Home</dt><dd>MTF STU, Trnava</dd>
+   <dt>Partner</dt><dd>{% if p.links.size > 0 %}<a href="{{ p.links[0].url }}" target="_blank" rel="noopener">{{ p.partner }}</a>{% else %}{{ p.partner }}{% endif %}{% if p.faculty != "" %}, {{ p.faculty }}{% endif %}{% if p.oid != "" %} (OID {{ p.oid }}){% endif %}</dd>
+   <dt>Start</dt><dd>{% include val.html v=p.start %}</dd>
+  </dl>
+ </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+ <h2>Mobilities</h2>
+ {% if p.mobilities.size > 0 %}
+ <p class="lead">{{ p.mobilities.size }} mobilities are planned: {{ n_in }} to MTF STU and {{ n_out }} to {{ p.partner }}.</p>
+ {% assign types = p.mobilities | map: "type" | uniq %}
+ <div class="prog">
+ {% for t in types %}
+  <div class="pc"><h3>{{ t }}</h3>
+  {% assign dirs = "out,in" | split: "," %}
+  {% for d in dirs %}
+   {% assign g = p.mobilities | where: "type", t | where: "dir", d %}
+   {% assign n = g | size %}
+   {% if n > 0 %}
+    {% assign dn = g | where: "status", "done" | size %}
+    {% assign pr = g | where: "status", "prep" | size %}
+    <div class="row"><span>{% if d == "out" %}Outgoing{% else %}Incoming{% endif %}</span>
+     <span class="bar"><i style="width:{{ dn | times: 100.0 | divided_by: n }}%;background:var(--ok)"></i><i style="width:{{ pr | times: 100.0 | divided_by: n }}%;background:var(--plan)"></i></span>
+     <span class="num">{{ dn | plus: pr }} / {{ n }}</span></div>
+   {% endif %}
+  {% endfor %}
+  </div>
+ {% endfor %}
+ </div>
+ <div class="filters" role="group" aria-label="Filter mobilities"></div>
+ <table class="stack mob-table">
+  <thead><tr><th>Direction</th><th>Type</th><th>Participant</th><th>Length</th><th>When</th><th>Status</th></tr></thead>
+  <tbody>
+  {% assign order = "done,prep,open" | split: "," %}
+  {% for s in order %}{% assign rows = p.mobilities | where: "status", s %}{% for m in rows %}
+   <tr data-status="{{ m.status }}">
+    <td>{% if m.dir == "out" %}To {{ p.city }}{% else %}To Trnava{% endif %}</td>
+    <td>{{ m.type }}</td>
+    <td>{% if m.who != "" %}{{ m.who }}{% else %}—{% endif %}</td>
+    <td class="when">{{ m.length }}</td>
+    <td class="when">{% if m.when != "" %}{{ m.when }}{% else %}tbc{% endif %}</td>
+    <td><span class="st s-{{ m.status }}">{% case m.status %}{% when "done" %}Completed{% when "prep" %}In preparation{% else %}Open{% endcase %}</span></td>
+   </tr>
+  {% endfor %}{% endfor %}
+  </tbody>
+ </table>
+ <p class="note">Dates and participant names are added as each mobility is confirmed.</p>
+ {% else %}
+ <div class="empty">The mobility plan for this project will be published here.</div>
+ {% endif %}
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Reports from mobilities</h2>
+ <p class="lead">Short accounts of each visit: what was taught, who took part and what comes next.</p>
+ {% assign reps = site.reports | where: "project", p.slug | sort: "order" %}
+ {% if reps.size > 0 %}
+ <div class="cards">{% for r in reps %}
+  <article class="card"><small>{{ r.meta }}</small><h3><a href="{{ r.url | relative_url }}">{{ r.title }}</a></h3><p>{{ r.summary }}</p></article>
+ {% endfor %}</div>
+ {% else %}
+ <div class="empty">Reports will appear here after the first mobilities.</div>
+ {% endif %}
+</div></section>
+
+<section class="band alt"><div class="wrap">
+ <h2>Partner and home institution</h2>
+ <p class="lead">Official websites open in a new tab.</p>
+ {% assign all_links = p.links | concat: site.data.home.links %}
+ {% include links.html links=all_links %}
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Contacts</h2>
+ <div class="cards">{% include person.html c=site.data.home.coordinator %}{% include person.html c=p.contact %}</div>
+</div></section>
