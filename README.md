@@ -35,6 +35,6 @@ summary: One or two sentences shown on the project page.
 Full text of the report in Markdown.
 ```
 
-Every push to `main` rebuilds the site (Actions → "Deploy Jekyll with GitHub Pages").
+The site is published manually: Actions → "Deploy Jekyll with GitHub Pages" → Run workflow (branch `main`).
 
 `pdf-upload.html` is the earlier test page (not published).
