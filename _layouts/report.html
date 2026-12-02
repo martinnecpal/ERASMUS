@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{% assign proj = site.projects | where: "slug", page.project | first %}
+<section class="band"><div class="wrap report">
+ {% if proj %}<a class="back" href="{{ proj.url | relative_url }}">← {{ proj.city }} project</a>{% endif %}
+ <h2>{{ page.title }}</h2>
+ <p class="meta">{{ page.meta }}</p>
+ <div class="report-body">{{ content }}</div>
+</div></section>
