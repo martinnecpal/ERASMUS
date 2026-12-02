@@ -2,11 +2,11 @@
 name: Deploy Jekyll with GitHub Pages dependencies preinstalled
 
 on:
-  # Runs on pushes targeting the default branch
-  push:
-    branches: ["main"]
-
-  # Allows you to run this workflow manually from the Actions tab
+  # Manual only: publish from the Actions tab (Run workflow).
+  # Pushes to main no longer publish the site automatically.
+  # To deploy on every push again, add back:
+  #   push:
+  #     branches: ["main"]
   workflow_dispatch:
 
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
