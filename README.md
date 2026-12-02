@@ -11,7 +11,7 @@ Built with Jekyll and published by GitHub Pages: https://martinnecpal.github.io/
 | A project (details, contacts, links, mobilities) | `_projects/<city>.md` |
 | Project description | text below the `---` in `_projects/<city>.md` |
 | A report from a mobility | `_reports/<name>.md` |
-| Look and layout | `assets/css/style.css`, `_layouts/` |
+| Look and layout | `assets/css/site.css`, `_layouts/` |
 
 ### Add a new project
 Copy `_projects/tuzla.md` to `_projects/<city>.md`, change the values and set `order`.
