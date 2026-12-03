@@ -4,6 +4,13 @@ order: 3
 title: Teaching visit and PhD mobility to Podgorica, June 2026
 meta: Outgoing staff and PhD mobility · 14–20 June 2026
 summary: Martin Necpal taught FEM simulation and CAD/CAM at the University of Montenegro, together with PhD students Samuel Lenghart and Roman Beduš.
+photos:
+  - src: /assets/img/reports/podgorica-2026-teaching-phd-2.jpg
+    alt: At the campus of the University of Montenegro, Podgorica
+  - src: /assets/img/reports/podgorica-2026-teaching-phd-3.jpg
+    alt: PhD students of MTF STU at the University of Montenegro
+  - src: /assets/img/reports/podgorica-2026-teaching-phd-1.jpg
+    alt: Exhibition at the University of Montenegro campus
 ---
 In June 2026 a group from MTF STU visited the Faculty of Mechanical Engineering,
 University of Montenegro, in Podgorica:
