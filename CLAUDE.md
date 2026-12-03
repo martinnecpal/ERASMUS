@@ -4,6 +4,9 @@ Website of the Erasmus+ KA171 (International Credit Mobility) projects coordinat
 Assoc. Prof. Martin Necpal at MTF STU Trnava (Slovak University of Technology in Bratislava).
 Current partner projects: University of Montenegro (Podgorica) and University of Tuzla. More may follow.
 
+Live site: https://www.martinnecpal.aiplaces.org/erasmus/ (repository `martinnecpal/erasmus`,
+`baseurl: "/erasmus"`). The domain root is Martin's separate personal site; do not touch it.
+
 ## Working with Martin
 - Martin writes in Slovak; reply in Slovak. Site content is in English (partners read it).
 - Keep replies short. Ask before guessing facts.
@@ -17,6 +20,17 @@ Current partner projects: University of Montenegro (Podgorica) and University of
 - Make changes on a new branch and open a pull request; do not push to `main`.
 - The repository is public: no phone numbers, personal documents or private data in files.
 - Keep `pdf-upload.html` (old test page, excluded from the build).
+- Note: GitHub Pages may be set to "Deploy from a branch", which publishes every merge to `main`
+  automatically. Martin was advised to switch Settings → Pages → Source to "GitHub Actions".
+
+## Source data (Google Drive)
+- Folder `Erasmus/WEB` on Martin's Google Drive (connector, read-only):
+  `Podgorica/`, `Tuzla/` and one subfolder per mobility, named `<who> outgoing|incomming`.
+  Direction comes from the subfolder name. `Erasmus/Podgorica_2025.jpg` = April 2025 visit.
+- PDFs there (agreements, nominations) contain personal data: use them only as a source of
+  facts; never put PDFs, birth dates, passport numbers, addresses or phone numbers on the site.
+- Photos: resize to max 1600 px, strip EXIF (GPS), save as `assets/img/reports/<project>-<year>-<who>-<n>.jpg`.
+  Reports show them via front matter `photos: [{ src: /assets/img/reports/..., alt: ... }]`.
 
 ## Structure (Jekyll, built by GitHub Pages / github-pages gem, Jekyll 3.10)
 | What | Where |
@@ -37,7 +51,17 @@ Current partner projects: University of Montenegro (Podgorica) and University of
 - Liquid must work in Jekyll 3.10 / Liquid 4 (github-pages gem); no plugins beyond the github-pages set.
 
 ## Checking changes
-RubyGems may be blocked in the cloud environment, so a local `jekyll build` may not be possible.
-To test a branch, run the workflow on that branch (`gh workflow run jekyll-gh-pages.yml --ref <branch>`):
+Local build works in the cloud container:
+`gem install jekyll -v 3.10.0 kramdown-parser-gfm jekyll-relative-links --no-document`,
+then `jekyll build -d <scratchpad>/site`; serve it under `/erasmus/` with `python3 -m http.server`
+and screenshot with Playwright. For Martin's local preview: build with `--baseurl ""`, zip it, he runs
+`python -m http.server 8000` in the unzipped folder.
+Live check: environment "ERASMUS" allows `www.martinnecpal.aiplaces.org`.
+If a local build is not possible, run the workflow on the branch, run the workflow on that branch (`gh workflow run jekyll-gh-pages.yml --ref <branch>`):
 the **build** job shows whether Jekyll compiles; the deploy job is expected to fail on
 non-`main` branches (environment protection), which is fine and does not publish anything.
+
+## Open items
+- Tuzla: length of Martin Necpal's mobility (November 2026) and project start are unknown.
+- Tuzla mobility plan: keep only real mobilities (Martin's decision); no planned slots.
+- Podgorica: PhD students Lenghart and Beduš (June 2026, ICM2023 funds) stay in the list (13 total).
