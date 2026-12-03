@@ -38,17 +38,18 @@ contact:
 # dir: out = MTF STU → partner, in = partner → MTF STU
 # status: done | prep | open      when: e.g. "12–18 May 2026"
 mobilities:
-  - { dir: out, type: Staff,     who: Martin Necpal, length: 7 days,   when: "", status: done }
-  - { dir: out, type: Staff,     who: "",            length: 7 days,   when: "", status: open }
-  - { dir: out, type: Staff,     who: "",            length: 7 days,   when: "", status: open }
-  - { dir: out, type: PhD short, who: "",            length: 7 days,   when: "", status: open }
-  - { dir: out, type: Student,   who: "",            length: 4 months, when: "", status: open }
-  - { dir: out, type: Student,   who: "",            length: 4 months, when: "", status: open }
-  - { dir: in,  type: Staff,     who: Prof. Mumović, length: 7 days,   when: "", status: prep }
-  - { dir: in,  type: Staff,     who: Prof. Šibalić, length: 7 days,   when: "", status: prep }
-  - { dir: in,  type: Staff,     who: "",            length: 7 days,   when: "", status: open }
-  - { dir: in,  type: PhD short, who: "",            length: 7 days,   when: "", status: open }
-  - { dir: in,  type: Student,   who: "",            length: 4 months, when: "", status: open }
-  - { dir: in,  type: Student,   who: "",            length: 4 months, when: "", status: open }
+  - { dir: out, type: Staff,     who: Martin Necpal,       length: 7 days,   when: "6–15 April 2025",  status: done }
+  - { dir: out, type: Staff,     who: Martin Necpal,       length: 7 days,   when: "14–20 June 2026",  status: done }
+  - { dir: out, type: Staff,     who: "",                  length: 7 days,   when: "",                 status: open }
+  - { dir: out, type: PhD short, who: Samuel Lenghart,     length: "",       when: "June 2026",        status: done }
+  - { dir: out, type: PhD short, who: Roman Beduš,         length: "",       when: "June 2026",        status: done }
+  - { dir: out, type: Student,   who: "",                  length: 4 months, when: "",                 status: open }
+  - { dir: out, type: Student,   who: "",                  length: 4 months, when: "",                 status: open }
+  - { dir: in,  type: Staff,     who: Nikola Šibalić,      length: 5 days,   when: "8–12 June 2026",   status: done }
+  - { dir: in,  type: Staff,     who: Marko Mumović,       length: 5 days,   when: "8–12 June 2026",   status: done }
+  - { dir: in,  type: Staff,     who: Danilo Mršović,      length: 5 days,   when: "8–12 June 2026",   status: done }
+  - { dir: in,  type: PhD short, who: "",                  length: 7 days,   when: "",                 status: open }
+  - { dir: in,  type: Student,   who: "",                  length: 4 months, when: "",                 status: open }
+  - { dir: in,  type: Student,   who: "",                  length: 4 months, when: "",                 status: open }
 ---
 The cooperation grew out of CEEPUS mobilities, where the first teaching and research contacts between the two universities were made. The Erasmus+ project turns those contacts into regular, reciprocal mobility, with most activities at the Institute of Production Technologies (UVTE MTF STU).
