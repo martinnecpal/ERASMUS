@@ -1,7 +1,7 @@
 # ERASMUS
 
 Website of the Erasmus+ KA171 projects coordinated at MTF STU Trnava.
-Built with Jekyll and published by GitHub Pages: https://martinnecpal.github.io/ERASMUS/
+Built with Jekyll and published by GitHub Pages: https://www.martinnecpal.aiplaces.org/erasmus/
 
 ## How to edit
 
