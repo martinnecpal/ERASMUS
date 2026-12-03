@@ -7,8 +7,8 @@ lon: 18.676
 partner: University of Tuzla
 faculty: Faculty of Technology
 oid: ""
-call: ""
-project_no: ""
+call: "2025"
+project_no: 2025-1-SK01-KA171-HED-000344037
 field: Engineering, manufacturing and construction (ISCED 07)
 start: ""
 
@@ -34,7 +34,7 @@ contact:
 # dir: out = MTF STU → partner, in = partner → MTF STU
 # status: done | prep | open      when: e.g. "12–18 May 2026"
 mobilities:
-  - { dir: in,  type: Staff, who: Elvis Ahmetović,     length: "",     when: "24–29 November 2025", status: done }
+  - { dir: in,  type: Staff, who: Elvis Ahmetović,     length: 7 days, when: "24–29 November 2025", status: done }
   - { dir: out, type: Staff, who: Martin Necpal,       length: "",     when: "November 2026",       status: done }
   - { dir: in,  type: Staff, who: Jasmin Suljagić,     length: 5 days, when: "23–27 November 2026", status: done }
   - { dir: in,  type: Staff, who: Mersiha Suljkanović, length: 5 days, when: "23–27 November 2026", status: done }
