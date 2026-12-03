@@ -1,7 +1,7 @@
 title: Erasmus+ KA171 at MTF STU
 description: Erasmus+ partner-country (KA171) mobility projects coordinated at the Faculty of Materials Science and Technology in Trnava, STU.
-url: "https://martinnecpal.github.io"
-baseurl: "/ERASMUS"
+url: "https://www.martinnecpal.aiplaces.org"
+baseurl: "/erasmus"
 lang: en
 
 markdown: kramdown
