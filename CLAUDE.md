@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Website of the Erasmus+ KA171 (International Credit Mobility) projects coordinated by
-Assoc. Prof. Martin Necpal at MTF STU Trnava (Slovak University of Technology in Bratislava).
+Ing. Martin Necpal, PhD., at MTF STU Trnava (Slovak University of Technology in Bratislava).
 Current partner projects: University of Montenegro (Podgorica) and University of Tuzla. More may follow.
 
 Live site: https://www.martinnecpal.aiplaces.org/erasmus/ (repository `martinnecpal/erasmus`,
@@ -57,7 +57,7 @@ then `jekyll build -d <scratchpad>/site`; serve it under `/erasmus/` with `pytho
 and screenshot with Playwright. For Martin's local preview: build with `--baseurl ""`, zip it, he runs
 `python -m http.server 8000` in the unzipped folder.
 Live check: environment "ERASMUS" allows `www.martinnecpal.aiplaces.org`.
-If a local build is not possible, run the workflow on the branch, run the workflow on that branch (`gh workflow run jekyll-gh-pages.yml --ref <branch>`):
+If a local build is not possible, run the workflow on that branch (`gh workflow run jekyll-gh-pages.yml --ref <branch>`):
 the **build** job shows whether Jekyll compiles; the deploy job is expected to fail on
 non-`main` branches (environment protection), which is fine and does not publish anything.
 
